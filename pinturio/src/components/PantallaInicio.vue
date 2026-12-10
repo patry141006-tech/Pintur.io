@@ -44,7 +44,7 @@ h1 {
 p {
     color: #e65c00;
     margin: 0;
-    font-size: 2rem;
+    font-size: 1rem;
 }
 
 .nick {
