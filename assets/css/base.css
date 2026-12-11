@@ -254,3 +254,57 @@ body {
     border-radius: 14px;
     transition: border-color 0.2s, box-shadow 0.2s;
 }
+button.btn-enter {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.95rem 1.25rem;
+    margin-top: 0.25rem;
+    background-color: #FF731D !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 14px !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #C84B00 !important;
+    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.nick-form .btn-enter:hover,
+button.btn-enter:hover {
+    background-color: #F2640D !important;
+}
+
+.nick-form .btn-enter:active,
+button.btn-enter:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #C84B00 !important;
+}
+
+.nick-form .btn-enter svg,
+button.btn-enter svg {
+    flex-shrink: 0;
+    stroke: #FFFFFF;
+}
+
+/* Estilo del texto inferior: "Sin registro. Solo entra y juega." */
+.nick-card .card-footer-note,
+p.card-footer-note {
+    display: block;
+    width: 100%;
+    text-align: center !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #9CA3AF !important;
+    margin-top: 1.25rem;
+    margin-bottom: 0.15rem;
+    letter-spacing: -0.01em;
+}
