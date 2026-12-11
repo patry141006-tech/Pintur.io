@@ -20,7 +20,7 @@ $code = $_SESSION['room'] ?? '';
     <a href="index.php" class="nav-brand" aria-label="Pintur.io">
       <span class="nav-brand-text">Pintur<span class="accent">.io</span></span>
     </a>
-    <span class="room-code">Sala <?= htmlspecialchars($code) ?></span>
+    <span class="room-code">Partida</span>
   </nav>
   <main class="game-layout">
     <aside class="players-panel">

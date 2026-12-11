@@ -416,6 +416,32 @@ body {
     pointer-events: none;
 }
 
+.room-code-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.15rem;
+    padding: 0.75rem 0.9rem;
+    border: 1.5px dashed #FDBA74;
+    border-radius: 14px;
+    background: #FFF7ED;
+    color: #9A3412;
+    font-size: 0.82rem;
+}
+
+.room-code-box strong {
+    font-size: 1.25rem;
+    letter-spacing: 0.18em;
+}
+
+.room-input-wrapper input {
+    padding: 0.88rem 1rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 1.1rem;
+}
+
 /* Botón naranja con efecto 3D */
 .nick-form .btn-enter,
 button.btn-enter {
