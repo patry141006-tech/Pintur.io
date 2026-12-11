@@ -2,15 +2,27 @@
 require_once 'config/session.php';
 require_once 'config/store.php';
 requireLogin();
-$estado = readRoomState();
-$jugadores = $estado['players'];
+$code = $_SESSION['room'] ?? '';
+$estado = readRoomState($code);
+if (!is_array($estado)) {
+    header('Location: index.php?error=' . urlencode('No se encontró la sala'));
+    exit;
+}
+if (($estado['status'] ?? 'lobby') === 'finished') {
+    header('Location: leaderboard.php');
+    exit;
+}
+if (($estado['status'] ?? 'lobby') !== 'lobby') {
+    header('Location: game.php');
+    exit;
+}
+$jugadores = $estado['players'] ?? [];
 ?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="refresh" content="3">
     <title>Pintur.io - Sala de espera</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,23 +42,31 @@ $jugadores = $estado['players'];
         </a>
     </nav>
     <main class="lobby">
-  <h1>Sala de espera</h1>
-  <p>Hola, <?php echo htmlspecialchars($_SESSION['nick']); ?></p>
-  <h2>Jugadores (<?php echo count($jugadores); ?>)</h2>
-  <ul class="lista-jugadores">
-    <?php foreach ($jugadores as $j) { ?>
-      <li>
-        <?php echo htmlspecialchars($j['avatar']); ?>
-        <?php echo htmlspecialchars($j['nick']); ?>
-        <?php if ($j['is_host']) { ?> 👑<?php } ?>
-      </li>
-    <?php } ?>
-  </ul>
-  <?php if (isHost()) { ?>
-    <p>Eres el anfitrión. Cuando estéis todos, empieza la partida.</p>
-  <?php } else { ?>
-    <p>Esperando a que el anfitrión empiece...</p>
-  <?php } ?>
+      <section class="lobby-card">
+        <div class="lobby-heading">
+          <span class="lobby-eyebrow">Sala <strong><?= htmlspecialchars($code) ?></strong></span>
+          <h1>Preparando la partida</h1>
+          <p>Hola, <strong><?= htmlspecialchars($_SESSION['nick']) ?></strong></p>
+        </div>
+        <h2>Jugadores <span><?= count($jugadores) ?>/8</span></h2>
+        <ul class="lista-jugadores">
+          <?php foreach ($jugadores as $j) { ?>
+            <li>
+              <span class="player-avatar"><?= htmlspecialchars($j['avatar']) ?></span>
+              <strong><?= htmlspecialchars($j['nick']) ?></strong>
+              <?php if (!empty($j['is_host'])) { ?><span class="host-badge">Anfitrión</span><?php } ?>
+            </li>
+          <?php } ?>
+        </ul>
+        <div id="lobby-message" class="lobby-message" role="status"></div>
+        <?php if (isHost()) { ?>
+          <button id="start-game" class="btn-enter" type="button">Iniciar partida</button>
+          <p class="lobby-help">Necesitas al menos 2 jugadores.</p>
+        <?php } else { ?>
+          <p class="lobby-help">Esperando a que el anfitrión empiece...</p>
+        <?php } ?>
+      </section>
 </main>    
+    <script src="assets/js/lobby.js"></script>
 </body>
 </html>

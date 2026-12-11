@@ -1,0 +1,121 @@
+(function () {
+  const canvas = document.getElementById('drawing-canvas');
+  const drawerTools = document.getElementById('drawer-tools');
+  const colorInput = document.getElementById('brush-color');
+  const widthInput = document.getElementById('brush-width');
+  const guessForm = document.getElementById('guess-form');
+  const guessInput = document.getElementById('guess-input');
+  const options = document.getElementById('word-options');
+  const message = document.getElementById('game-message');
+  const drawing = new window.PinturCanvas(canvas, false);
+  let lastCanvas = [];
+  let isDrawer = false;
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (char) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+  }
+
+  async function post(url, body) {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'La acción no pudo completarse');
+    return data;
+  }
+
+  function renderPlayers(players) {
+    document.getElementById('players').innerHTML = (players || []).map((player) => `
+      <li>
+        <span class="avatar">${escapeHtml(player.avatar)}</span>
+        <span>${escapeHtml(player.nick)}</span>
+        <span class="score">${player.score}</span>
+      </li>
+    `).join('');
+  }
+
+  async function refresh() {
+    try {
+      const response = await fetch('api/round_state.php', { cache: 'no-store' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'No se pudo cargar la partida');
+      if (data.status === 'finished') { window.location.href = 'leaderboard.php'; return; }
+      if (data.status === 'lobby') { window.location.href = 'lobby.php'; return; }
+
+      renderPlayers(data.players);
+      isDrawer = data.drawer_id === window.PINTUR_PLAYER_ID;
+      document.getElementById('round-label').textContent = `Ronda ${data.round || 0}`;
+
+      if (data.status === 'choosing_word') {
+        document.getElementById('game-status').textContent = isDrawer ? 'Elige una palabra' : 'El dibujante está eligiendo';
+      } else if (data.status === 'playing') {
+        document.getElementById('game-status').textContent = isDrawer ? `Dibuja: ${data.word || ''}` : 'Adivina la palabra';
+      } else if (data.status === 'round_complete') {
+        document.getElementById('game-status').textContent = 'Ronda terminada';
+      }
+
+      options.innerHTML = '';
+      if (isDrawer && data.status === 'choosing_word') {
+        (data.word_options || []).forEach((word) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = word;
+          button.addEventListener('click', async () => {
+            try { await post('api/select_word.php', { word }); }
+            catch (error) { message.textContent = error.message; }
+          });
+          options.appendChild(button);
+        });
+      }
+
+      const drawerActive = isDrawer && data.status === 'playing';
+      drawing.setEnabled(drawerActive);
+      drawerTools.hidden = !drawerActive;
+      guessForm.hidden = drawerActive || data.status !== 'playing';
+
+      if (JSON.stringify(lastCanvas) !== JSON.stringify(data.canvas || [])) {
+        lastCanvas = data.canvas || [];
+        drawing.redraw(lastCanvas);
+      }
+      const timer = document.getElementById('timer');
+      if (data.round_ends_at) {
+        const seconds = Math.max(0, Math.ceil(data.round_ends_at - Date.now() / 1000));
+        timer.textContent = seconds;
+      } else {
+        timer.textContent = '--';
+      }
+      message.textContent = '';
+    } catch (error) {
+      message.textContent = error.message;
+    }
+  }
+
+  drawing.setStyle(colorInput.value, Number(widthInput.value));
+  colorInput.addEventListener('change', () => drawing.setStyle(colorInput.value, Number(widthInput.value)));
+  widthInput.addEventListener('change', () => drawing.setStyle(colorInput.value, Number(widthInput.value)));
+  document.getElementById('clear-canvas').addEventListener('click', async () => {
+    try { await post('api/clear_canvas.php'); lastCanvas = []; drawing.clear(); }
+    catch (error) { message.textContent = error.message; }
+  });
+  window.addEventListener('pintur:stroke', async (event) => {
+    try { await post('api/draw_stroke.php', { stroke: event.detail }); }
+    catch (error) { message.textContent = error.message; }
+  });
+  guessForm.onsubmit = async (event) => {
+    event.preventDefault();
+    try {
+      const guess = guessInput.value.trim();
+      if (!guess) return;
+      const data = await post('api/guess_word.php', { guess });
+      guessInput.value = '';
+      message.textContent = data.correct ? '¡Correcto! +100 puntos' : '';
+    } catch (error) {
+      message.textContent = error.message;
+    }
+  };
+  refresh();
+  setInterval(refresh, 1000);
+})();

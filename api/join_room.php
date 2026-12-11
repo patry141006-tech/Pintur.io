@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-const AVATARS = ['🎨', '🐱', '🐶', '🦊', '🐸', '🐼'];
+const AVATARS = ['🎨', '🖌️', '🎅', '⛄', '🦌', '🧝', '🦊', '🤖'];
 
 function fail(string $msg) {
     header('Location: ../index.php?error=' . urlencode($msg));
