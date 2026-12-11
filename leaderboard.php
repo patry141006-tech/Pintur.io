@@ -45,6 +45,7 @@ usort($players, function ($a, $b) {
         <button id="reset-game" class="btn-enter" type="button">Volver al lobby</button>
       <?php else: ?>
         <p class="lobby-help">Esperando a que el anfitrión prepare otra partida...</p>
+        <a href="lobby.php" class="btn-enter">Volver al lobby</a>
       <?php endif; ?>
       <p id="leaderboard-message" class="lobby-message"></p>
     </section>
