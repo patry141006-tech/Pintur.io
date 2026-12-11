@@ -5,7 +5,7 @@ requireLogin();
 $code = $_SESSION['room'] ?? '';
 $estado = readRoomState($code);
 if (!is_array($estado)) {
-    header('Location: index.php?error=' . urlencode('No se encontró la sala'));
+    header('Location: index.php?error='.urlencode('No se encontró la sala'));
     exit;
 }
 if (($estado['status'] ?? 'lobby') === 'finished') {
@@ -17,6 +17,7 @@ if (($estado['status'] ?? 'lobby') !== 'lobby') {
     exit;
 }
 $jugadores = $estado['players'] ?? [];
+$soyHost = !empty($jugadores[$_SESSION['player_id']]['is_host']);
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -46,14 +47,14 @@ $jugadores = $estado['players'] ?? [];
         <div class="lobby-heading">
           <span class="lobby-eyebrow">Partida en curso</span>
           <h1>Preparando la partida</h1>
-          <p>Hola, <strong><?= htmlspecialchars($_SESSION['nick']) ?></strong></p>
+          <p>Hola, <strong><?php echo htmlspecialchars($_SESSION['nick']); ?></strong></p>
         </div>
-        <h2>Jugadores <span><?= count($jugadores) ?>/8</span></h2>
+        <h2>Jugadores <span><?php echo count($jugadores); ?>/8</span></h2>
         <ul class="lista-jugadores">
           <?php foreach ($jugadores as $j) { ?>
             <li>
-              <span class="player-avatar"><?= htmlspecialchars($j['avatar']) ?></span>
-              <strong><?= htmlspecialchars($j['nick']) ?></strong>
+              <span class="player-avatar"><?php echo htmlspecialchars($j['avatar']); ?></span>
+              <strong><?php echo htmlspecialchars($j['nick']); ?></strong>
               <?php if (!empty($j['is_host'])) { ?><span class="host-badge">Anfitrión</span><?php } ?>
             </li>
           <?php } ?>
@@ -65,6 +66,9 @@ $jugadores = $estado['players'] ?? [];
         <?php } else { ?>
           <p class="lobby-help">Esperando a que el anfitrión empiece...</p>
         <?php } ?>
+        <form action="api/leave_room.php" method="POST">
+  <button type="submit" class="btn-salir">Salir de la sala</button>
+</form>
       </section>
 </main>    
     <script src="assets/js/lobby.js"></script>

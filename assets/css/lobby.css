@@ -46,3 +46,15 @@
 }
 .lobby-card .btn-enter:disabled { opacity: .55; cursor: not-allowed; }
 .lobby-help { margin-top: .8rem; text-align: center; color: #6b7280; font-size: .82rem; }
+
+.btn-salir {
+  margin-top: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #FF731D;
+  background: white;
+  color: #FF731D;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
