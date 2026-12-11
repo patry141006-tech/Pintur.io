@@ -6,8 +6,8 @@ if (isLoggedIn()) {
     exit;
 }
 
-$esAnfitrion = (isset($_GET['host']) &&$_GET['host'] === '1') || (isset($_GET['admin']) &&$_GET['admin'] === '1');
-$error =$_GET['error'] ?? '';
+$esAnfitrion = (isset($_GET['host']) && $_GET['host'] === '1') || (isset($_GET['admin']) && $_GET['admin'] === '1');
+$error = $_GET['error'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -18,7 +18,7 @@ $error =$_GET['error'] ?? '';
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/base.css?v=xmas2">
+    <link rel="stylesheet" href="assets/css/base.css?v=xmas3">
 </head>
 <body>
     <!-- Contenedor de copos de nieve cayendo -->
@@ -34,7 +34,7 @@ $error =$_GET['error'] ?? '';
             <span class="nav-brand-text">Pintur<span class="accent">.io</span></span>
         </a>
 
-        <!-- Calcetines navideños decorativos en la esquina derecha -->
+        <!-- Calcetines navideños decorativos -->
         <div class="nav-stockings" aria-hidden="true">
             <svg class="stocking-item swing-slow" width="28" height="34" viewBox="0 0 36 42" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M16 2C16 0.9 16.9 0 18 0C19.1 0 20 0.9 20 2V5H16V2Z" fill="#F59E0B"/>
@@ -57,7 +57,6 @@ $error =$_GET['error'] ?? '';
         <div class="bg-shape shape-square"></div>
 
         <div class="hero-content">
-            <!-- Píldora superior navideña -->
             <div class="top-pill">
                 <span>❄️</span>
                 <span>¡Especial Navidad · Dibuja y gana!</span>
@@ -82,7 +81,6 @@ $error =$_GET['error'] ?? '';
                 <span class="hero-logo-text">Pintur<span class="accent">.io</span></span>
             </div>
 
-            <!-- Titular principal -->
             <h1 class="hero-title">
                 Que empiece la 
                 <span class="highlight-word">
@@ -101,7 +99,7 @@ $error =$_GET['error'] ?? '';
                 <div class="host-notice">🎅 Modo Anfitrión activo</div>
             <?php endif; ?>
 
-            <!-- Tarjeta blanca del formulario con muérdago en la esquina -->
+            <!-- Tarjeta blanca del formulario con muérdago -->
             <section class="nick-card">
                 <svg class="card-mistletoe" width="54" height="46" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M34 14C26 8 14 10 8 18C14 20 18 24 16 30C24 28 31 22 34 14Z" fill="#15803D"/>
@@ -118,7 +116,7 @@ $error =$_GET['error'] ?? '';
                 </svg>
 
                 <h2 class="card-heading">¿Cómo te llamamos?</h2>
-                <p class="card-subtext">Elige el nick que verán los demás jugadores.</p>
+                <p class="card-subtext">Elige tu avatar y el nick que verán los demás.</p>
 
                 <?php if ($error): ?>
                     <div class="error-alert"><?= htmlspecialchars($error) ?></div>
@@ -127,12 +125,43 @@ $error =$_GET['error'] ?? '';
                 <form action="api/join_room.php" method="POST" class="nick-form">
                     <input type="hidden" name="is_host" value="<?= $esAnfitrion ? '1' : '0' ?>">
 
+                    <!-- Selector visual de icono/avatar -->
+                    <div class="avatar-picker-block">
+                        <div class="avatar-header-row">
+                            <span class="input-label">Elige tu avatar</span>
+                            <span class="selected-avatar-tag">Seleccionado: <strong id="selected-avatar-preview">🎅</strong></span>
+                        </div>
+
+                        <div class="avatar-grid" role="radiogroup" aria-label="Elige tu avatar">
+                            <?php 
+                            $avatares = [
+                                ['icon' => '🎅', 'label' => 'Papá Noel'],
+                                ['icon' => '⛄', 'label' => 'Muñeco de nieve'],
+                                ['icon' => '🦌', 'label' => 'Reno'],
+                                ['icon' => '🧝', 'label' => 'Elfo'],
+                                ['icon' => '🎨', 'label' => 'Paleta'],
+                                ['icon' => '🖌️', 'label' => 'Pincel'],
+                                ['icon' => '🦊', 'label' => 'Zorro'],
+                                ['icon' => '🤖', 'label' => 'Robot']
+                            ];
+                            foreach ($avatares as $index => $av): ?>
+                                <label class="avatar-option" title="<?= $av['label'] ?>">
+                                    <input 
+                                        type="radio" 
+                                        name="avatar" 
+                                        value="<?= $av['icon'] ?>" 
+                                        <?= $index === 0 ? 'checked' : '' ?>
+                                    >
+                                    <span class="avatar-tile"><?= $av['icon'] ?></span>
+                                </label>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                    <!-- Campo de Nickname -->
                     <label for="nick" class="input-label">Tu nick</label>
                     <div class="input-wrapper">
-                        <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                            <circle cx="12" cy="7" r="4"/>
-                        </svg>
+                        <span id="input-avatar-badge" class="input-avatar-badge" aria-hidden="true">🎅</span>
                         <input 
                             type="text" 
                             id="nick" 
@@ -165,6 +194,7 @@ $error =$_GET['error'] ?? '';
     </main>
 
     <script>
+        // Contador de caracteres en vivo
         const nickInput = document.getElementById('nick');
         const charCounter = document.getElementById('char-counter');
 
@@ -172,6 +202,21 @@ $error =$_GET['error'] ?? '';
             charCounter.textContent = `${nickInput.value.length}/16`;
         });
 
+        // Actualizar vista previa del avatar seleccionado (arriba y dentro del input)
+        const avatarRadios = document.querySelectorAll('input[name="avatar"]');
+        const avatarPreviewEl = document.getElementById('selected-avatar-preview');
+        const inputAvatarBadgeEl = document.getElementById('input-avatar-badge');
+
+        avatarRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.checked) {
+                    avatarPreviewEl.textContent = radio.value;
+                    inputAvatarBadgeEl.textContent = radio.value;
+                }
+            });
+        });
+
+        // Copos de nieve cayendo en el fondo
         const snowContainer = document.getElementById('snow-container');
         const totalFlakes = 32;
 

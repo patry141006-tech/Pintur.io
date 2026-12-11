@@ -1,59 +1,48 @@
+:root {
+  --lobby-card: #fff;
+  --lobby-text: #18181b;
+}
 .lobby {
-  max-width: 420px;
-  margin: 24px auto;
-  padding: 24px;
-  background: white;
-  color: #1a1a1a;
-  border-radius: 20px;
-  text-align: center;
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  position: relative;
+  z-index: 5;
 }
-
-.lobby h1 {
-  color: #FF731D;
-  margin: 0 0 4px;
+.lobby-card {
+  width: min(520px, 100%);
+  background: var(--lobby-card);
+  color: var(--lobby-text);
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: 0 22px 40px rgba(18, 7, 46, .45);
+  border-top: 4px solid #ef4444;
 }
-
-.lobby h2 {
-  font-size: 18px;
-  margin: 20px 0 8px;
+.lobby-heading { text-align: center; margin-bottom: 1.25rem; }
+.lobby-heading h1 { font-size: 1.65rem; margin: .25rem 0; }
+.lobby-heading p { color: #6b7280; }
+.lobby-eyebrow {
+  display: inline-block; border-radius: 999px; background: #fff7ed;
+  color: #9a3412; padding: .35rem .75rem; font-size: .78rem;
 }
-
-.lista-jugadores {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 20px;
-}
-
+.lobby-card h2 { display: flex; justify-content: space-between; font-size: 1rem; }
+.lobby-card h2 span { color: #6b7280; }
+.lista-jugadores { list-style: none; display: grid; gap: .55rem; margin: .75rem 0 1.25rem; }
 .lista-jugadores li {
-  background: #FFF1E6;
-  border-radius: 12px;
-  padding: 10px;
-  margin-bottom: 8px;
-  font-weight: 600;
+  display: flex; align-items: center; gap: .65rem; min-height: 58px;
+  border: 1px solid #e5e7eb; border-radius: 14px; padding: .55rem .7rem;
 }
-
-.botones-lobby {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  align-items: center;
+.player-avatar {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border-radius: 12px; background: #f3f4f6; font-size: 1.45rem;
 }
-
-.botones-lobby form {
-  margin: 0;
+.host-badge { margin-left: auto; background: #ffedd5; color: #c2410c; border-radius: 999px; padding: .25rem .55rem; font-size: .72rem; }
+.lobby-message { min-height: 24px; color: #dc2626; text-align: center; font-weight: 700; }
+.lobby-card .btn-enter {
+  width: 100%; border: 0; border-radius: 14px; background: #ff731d; color: white;
+  font-weight: 800; padding: .95rem; box-shadow: 0 5px 0 #c84b00; cursor: pointer;
 }
-
-.botones-lobby button {
-  margin: 0;
-  height: 48px;
-}
-
-.btn-salir {
-  padding: 0 20px;
-  border: 2px solid #FF731D;
-  background: white;
-  color: #FF731D;
-  border-radius: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
+.lobby-card .btn-enter:disabled { opacity: .55; cursor: not-allowed; }
+.lobby-help { margin-top: .8rem; text-align: center; color: #6b7280; font-size: .82rem; }
