@@ -3,6 +3,12 @@ require_once 'config/session.php';
 require_once 'config/store.php';
 requireLogin();
 $estado = readRoomState();
+
+if (!empty($estado['started'])) {
+    header('Location: game.php');
+    exit;
+}
+$yoListo = !empty($estado['players'][$_SESSION['player_id']]['ready']);
 $jugadores = $estado['players'];
 ?>
 <!DOCTYPE html>
@@ -29,6 +35,8 @@ $jugadores = $estado['players'];
             <span class="nav-brand-text">Pintur<span class="accent">.io</span></span>
         </a>
     </nav>
+
+<!-- Sala de espera-->
     <main class="lobby">
   <h1>Sala de espera</h1>
   <p>Hola, <?php echo htmlspecialchars($_SESSION['nick']); ?></p>
@@ -39,14 +47,23 @@ $jugadores = $estado['players'];
         <?php echo htmlspecialchars($j['avatar']); ?>
         <?php echo htmlspecialchars($j['nick']); ?>
         <?php if ($j['is_host']) { ?> 👑<?php } ?>
+        <?php if (!empty($j['ready'])) { ?> ✅<?php } ?>
       </li>
     <?php } ?>
   </ul>
-  <?php if (isHost()) { ?>
-    <p>Eres el anfitrión. Cuando estéis todos, empieza la partida.</p>
-  <?php } else { ?>
-    <p>Esperando a que el anfitrión empiece...</p>
-  <?php } ?>
-</main>    
+
+  <!-- Botones -->
+  <div class="botones-lobby">
+  <form action="api/toggle_ready.php" method="POST">
+    <button type="submit" class="btn-enter">
+      <?php echo $yoListo ? 'Ya no estoy listo' : '¡Estoy listo!'; ?>
+    </button>
+  </form>
+  <form action="api/leave_room.php" method="POST">
+    <button type="submit" class="btn-salir">Salir</button>
+  </form>
+</div>
+  <p>La partida empieza cuando todos estén listos (mínimo 2).</p>
+</main>   
 </body>
 </html>

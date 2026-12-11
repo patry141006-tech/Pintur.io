@@ -1,0 +1,59 @@
+.lobby {
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 24px;
+  background: white;
+  color: #1a1a1a;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.lobby h1 {
+  color: #FF731D;
+  margin: 0 0 4px;
+}
+
+.lobby h2 {
+  font-size: 18px;
+  margin: 20px 0 8px;
+}
+
+.lista-jugadores {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.lista-jugadores li {
+  background: #FFF1E6;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.botones-lobby {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.botones-lobby form {
+  margin: 0;
+}
+
+.botones-lobby button {
+  margin: 0;
+  height: 48px;
+}
+
+.btn-salir {
+  padding: 0 20px;
+  border: 2px solid #FF731D;
+  background: white;
+  color: #FF731D;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -23,3 +23,14 @@ function writeRoomState(array $estado): void
 {
     file_put_contents(rutaEstado(), json_encode($estado, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
 }
+function removePlayer(string $id): void
+{
+    $estado = readRoomState();
+    unset($estado['players'][$id]);
+
+    // Si la sala se queda vacía, reiniciamos la partida
+    if (count($estado['players']) === 0) {
+        $estado = ['players' => []];
+    }
+    writeRoomState($estado);
+}
