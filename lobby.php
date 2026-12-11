@@ -44,7 +44,7 @@ $jugadores = $estado['players'] ?? [];
     <main class="lobby">
       <section class="lobby-card">
         <div class="lobby-heading">
-          <span class="lobby-eyebrow">Sala <strong><?= htmlspecialchars($code) ?></strong></span>
+          <span class="lobby-eyebrow">Partida en curso</span>
           <h1>Preparando la partida</h1>
           <p>Hola, <strong><?= htmlspecialchars($_SESSION['nick']) ?></strong></p>
         </div>
