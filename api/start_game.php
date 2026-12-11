@@ -9,6 +9,7 @@ if ($words === false) {
     apiFail('No se pudieron cargar las palabras del juego', 500);
 }
 
+
 $result = updateRoom($current['code'], function (&$state) use ($words) {
     if (($state['status'] ?? '') !== 'lobby') {
         return 'La partida ya ha empezado';

@@ -5,6 +5,7 @@ apiRequireMethod('POST');
 $current = apiCurrentPlayer();
 apiRequireHost($current['player']);
 
+
 $result = updateRoom($current['code'], function (&$state) {
     foreach ($state['players'] as &$player) {
         $player['score'] = 0;

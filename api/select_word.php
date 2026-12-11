@@ -10,6 +10,7 @@ if (!is_string($word) || trim($word) === '') {
 }
 $word = trim($word);
 
+
 $result = updateRoom($current['code'], function (&$state) use ($current, $word) {
     if (($state['status'] ?? '') !== 'choosing_word' || ($state['drawer_id'] ?? null) !== $current['player_id']) {
         return 'No puedes elegir una palabra ahora';

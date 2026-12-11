@@ -8,6 +8,7 @@ if ($words === false) {
     apiFail('No se pudieron cargar las palabras del juego', 500);
 }
 
+
 $result = updateRoom($current['code'], function (&$state) use ($words) {
     if (($state['status'] ?? '') === 'playing' &&
         !empty($state['round_ends_at']) && time() >= (int) $state['round_ends_at']) {

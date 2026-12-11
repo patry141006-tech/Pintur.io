@@ -23,6 +23,7 @@ if (!is_array($points) || count($points) < 1 || count($points) > 500) {
     apiFail('El trazo debe contener entre 1 y 500 puntos');
 }
 
+
 $validatedPoints = [];
 foreach ($points as $point) {
     if (!is_array($point) || !isset($point['x'], $point['y']) ||

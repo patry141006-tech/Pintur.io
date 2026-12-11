@@ -17,4 +17,5 @@ if ($result !== true) {
     apiFail(is_string($result) ? $result : 'No se pudo limpiar el lienzo', 409);
 }
 
+
 apiJson(['ok' => true]);

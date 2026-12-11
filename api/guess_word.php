@@ -13,6 +13,7 @@ if ($guess === '' || mb_strlen($guess) > 80) {
     apiFail('La palabra debe tener entre 1 y 80 caracteres');
 }
 
+
 $result = updateRoom($current['code'], function (&$state) use ($current, $guess) {
     if (($state['status'] ?? '') !== 'playing') {
         return 'No hay una ronda en curso';

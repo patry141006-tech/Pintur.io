@@ -45,6 +45,8 @@ $ok = updateRoom($code, function (&$state) use ($playerId, $nick, $avatar, &$isH
         'score' => 0,
         'last_seen' => time(),
     ];
+
+    
     return true;
 });
 

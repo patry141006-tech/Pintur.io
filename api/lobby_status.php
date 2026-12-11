@@ -8,6 +8,7 @@ if (!is_array($state)) {
     apiFail('No se encontró la sala', 404);
 }
 
+
 apiJson([
     'status' => $state['status'] ?? 'lobby',
     'round' => (int) ($state['round'] ?? 0),
