@@ -1,5 +1,12 @@
 {
-     "players": {
-        
+    "players": {
+        "player_6b1c1a567cd6b": {
+            "id": "player_6b1c1a567cd6b",
+            "nick": "adw",
+            "avatar": "🤖",
+            "is_host": false,
+            "score": 0,
+            "last_seen": 1797003862
+        }
     }
 }
