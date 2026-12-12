@@ -1,10 +1,1 @@
-{
-  "players": [],
-  "status": "lobby",
-  "round": 0,
-  "drawer_id": null,
-  "word": null,
-  "word_options": [],
-  "canvas": [],
-  "guessed": []
-}
+{"players":[],"status":"lobby","round":0,"drawer_id":null,"word":null,"word_options":[],"canvas":[],"guessed":[]}

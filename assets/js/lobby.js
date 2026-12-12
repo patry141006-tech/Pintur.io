@@ -1,12 +1,54 @@
 (function () {
   const startButton = document.getElementById('start-game');
   const message = document.getElementById('lobby-message');
+  const playersList = document.getElementById('lobby-players');
+  const playerCount = document.getElementById('player-count');
+
+  function renderPlayers(players) {
+    if (!playersList) return;
+    playersList.replaceChildren();
+    (players || []).forEach((player) => {
+      const item = document.createElement('li');
+      if (player.id === window.PINTUR_PLAYER_ID) item.classList.add('is-current-player');
+
+      const avatar = document.createElement('span');
+      avatar.className = 'player-avatar';
+      avatar.textContent = player.avatar;
+      item.appendChild(avatar);
+
+      const nick = document.createElement('strong');
+      nick.textContent = player.nick;
+      item.appendChild(nick);
+
+      if (player.id === window.PINTUR_PLAYER_ID) {
+        const you = document.createElement('span');
+        you.className = 'you-badge';
+        you.textContent = 'Tú';
+        item.appendChild(you);
+      }
+      if (player.is_host) {
+        const host = document.createElement('span');
+        host.className = 'host-badge';
+        host.textContent = 'Anfitrión';
+        item.appendChild(host);
+      }
+      playersList.appendChild(item);
+    });
+    if (playerCount) playerCount.textContent = `${(players || []).length}/8`;
+  }
 
   async function refreshLobby() {
     try {
       const response = await fetch('api/lobby_status.php', { cache: 'no-store' });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'No se pudo actualizar la sala');
+      renderPlayers(data.players);
+      const isHost = data.is_host === true;
+      if (startButton) startButton.hidden = !isHost;
+      const hostHelp = document.getElementById('host-help');
+      const waitingHelp = document.getElementById('waiting-help');
+      if (hostHelp) hostHelp.hidden = !isHost;
+      if (waitingHelp) waitingHelp.hidden = isHost;
       if (data.status !== 'lobby') {
         window.location.href = data.status === 'finished' ? 'leaderboard.php' : 'game.php';
       }

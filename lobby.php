@@ -49,28 +49,27 @@ $soyHost = !empty($jugadores[$_SESSION['player_id']]['is_host']);
           <h1>Preparando la partida</h1>
           <p>Hola, <strong><?php echo htmlspecialchars($_SESSION['nick']); ?></strong></p>
         </div>
-        <h2>Jugadores <span><?php echo count($jugadores); ?>/8</span></h2>
-        <ul class="lista-jugadores">
-          <?php foreach ($jugadores as $j) { ?>
-            <li>
+        <h2>Jugadores <span id="player-count"><?php echo count($jugadores); ?>/8</span></h2>
+        <ul id="lobby-players" class="lista-jugadores">
+          <?php foreach ($jugadores as $jugadorId => $j) { ?>
+            <li<?= $jugadorId === $_SESSION['player_id'] ? ' class="is-current-player"' : '' ?>>
               <span class="player-avatar"><?php echo htmlspecialchars($j['avatar']); ?></span>
               <strong><?php echo htmlspecialchars($j['nick']); ?></strong>
+              <?php if ($jugadorId === $_SESSION['player_id']) { ?><span class="you-badge">Tú</span><?php } ?>
               <?php if (!empty($j['is_host'])) { ?><span class="host-badge">Anfitrión</span><?php } ?>
             </li>
           <?php } ?>
         </ul>
         <div id="lobby-message" class="lobby-message" role="status"></div>
-        <?php if (isHost()) { ?>
-          <button id="start-game" class="btn-enter" type="button">Iniciar partida</button>
-          <p class="lobby-help">Necesitas al menos 2 jugadores.</p>
-        <?php } else { ?>
-          <p class="lobby-help">Esperando a que el anfitrión empiece...</p>
-        <?php } ?>
+        <button id="start-game" class="btn-enter" type="button"<?= $soyHost ? '' : ' hidden' ?>>Iniciar partida</button>
+        <p id="host-help" class="lobby-help"<?= $soyHost ? '' : ' hidden' ?>>Necesitas al menos 2 jugadores.</p>
+        <p id="waiting-help" class="lobby-help"<?= $soyHost ? ' hidden' : '' ?>>Esperando a que el anfitrión empiece...</p>
         <form action="api/leave_room.php" method="POST">
-  <button type="submit" class="btn-salir">Salir de la sala</button>
-</form>
+          <button type="submit" class="btn-salir">Salir de la sala</button>
+        </form>
       </section>
 </main>    
+    <script>window.PINTUR_PLAYER_ID = <?= json_encode($_SESSION['player_id']) ?>;</script>
     <script src="assets/js/lobby.js"></script>
 </body>
 </html>

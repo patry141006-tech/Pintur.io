@@ -28,11 +28,15 @@
     return data;
   }
 
-  function renderPlayers(players) {
+  function renderPlayers(players, drawerId) {
     document.getElementById('players').innerHTML = (players || []).map((player) => `
-      <li>
+      <li class="${player.id === window.PINTUR_PLAYER_ID ? 'is-current-player' : ''}${player.id === drawerId ? ' is-drawer' : ''}">
         <span class="avatar">${escapeHtml(player.avatar)}</span>
-        <span>${escapeHtml(player.nick)}</span>
+        <span class="player-name">
+          ${escapeHtml(player.nick)}
+          ${player.id === window.PINTUR_PLAYER_ID ? '<small class="player-badge you-badge">Tú</small>' : ''}
+          ${player.id === drawerId ? '<small class="player-badge drawer-badge">Dibujante</small>' : ''}
+        </span>
         <span class="score">${player.score}</span>
       </li>
     `).join('');
@@ -46,7 +50,7 @@
       if (data.status === 'finished') { window.location.href = 'leaderboard.php'; return; }
       if (data.status === 'lobby') { window.location.href = 'lobby.php'; return; }
 
-      renderPlayers(data.players);
+      renderPlayers(data.players, data.drawer_id);
       const currentPlayer = (data.players || []).find((player) => player.id === window.PINTUR_PLAYER_ID);
       cancelGameButton.hidden = !currentPlayer || !currentPlayer.is_host;
       isDrawer = data.drawer_id === window.PINTUR_PLAYER_ID;
