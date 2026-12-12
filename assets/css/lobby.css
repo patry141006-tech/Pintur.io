@@ -47,6 +47,7 @@
   font-weight: 800; padding: .95rem; box-shadow: 0 5px 0 #c84b00; cursor: pointer;
   text-align: center; text-decoration: none;
 }
+.lobby-card .btn-enter[hidden] { display: none !important; }
 .lobby-card .btn-enter:disabled { opacity: .55; cursor: not-allowed; }
 .lobby-help { margin-top: .8rem; text-align: center; color: #6b7280; font-size: .82rem; }
 
