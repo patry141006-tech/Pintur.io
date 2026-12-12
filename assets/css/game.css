@@ -1,5 +1,10 @@
 .room-code { color: #2b1261; font-size: .82rem; font-weight: 800; }
 [hidden] { display: none !important; }
+.cancel-game {
+  border: 0; border-radius: 9px; background: #ef4444; color: #fff;
+  font-weight: 800; padding: .6rem .8rem; cursor: pointer;
+}
+.cancel-game:disabled { opacity: .6; cursor: wait; }
 .game-layout {
   display: grid; grid-template-columns: 210px minmax(320px, 1fr) 250px;
   gap: 1rem; width: 100%; max-width: 1400px; margin: 0 auto;
