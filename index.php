@@ -184,11 +184,6 @@ $error = $_GET['error'] ?? '';
                         </svg>
                     </button>
                 </form>
-
-                <div class="card-footer-badge">
-                    <span class="footer-dot"></span>
-                    <p class="card-footer-note">Sin registro. Solo entra y juega.</p>
-                </div>
             </section>
         </div>
     </main>
