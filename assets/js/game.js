@@ -58,6 +58,7 @@
       }
 
       options.innerHTML = '';
+      options.hidden = !isDrawer || data.status !== 'choosing_word';
       if (isDrawer && data.status === 'choosing_word') {
         (data.word_options || []).forEach((word) => {
           const button = document.createElement('button');

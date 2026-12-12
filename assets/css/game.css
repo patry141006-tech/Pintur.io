@@ -1,4 +1,5 @@
 .room-code { color: #2b1261; font-size: .82rem; font-weight: 800; }
+[hidden] { display: none !important; }
 .game-layout {
   display: grid; grid-template-columns: 210px minmax(320px, 1fr) 250px;
   gap: 1rem; width: 100%; max-width: 1400px; margin: 0 auto;
