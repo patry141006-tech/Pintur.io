@@ -6,6 +6,8 @@ requireLogin();
 $code = $_SESSION['room'] ?? '';
 $state = readRoomState($code);
 $players = is_array($state) ? array_values($state['players'] ?? []) : [];
+$soyHost = isHost();
+$estaEnLobby = is_array($state) && ($state['status'] ?? '') === 'lobby';
 usort($players, function ($a, $b) {
     return (int) ($b['score'] ?? 0) <=> (int) ($a['score'] ?? 0);
 });
@@ -34,18 +36,19 @@ usort($players, function ($a, $b) {
       </div>
       <ol class="lista-jugadores">
         <?php foreach ($players as $index => $player): ?>
-          <li>
+          <li<?= ($player['id'] ?? '') === ($_SESSION['player_id'] ?? '') ? ' class="is-current-player"' : '' ?>>
             <span class="player-avatar"><?= htmlspecialchars($player['avatar'] ?? '🎨') ?></span>
             <strong><?= ($index + 1) ?>. <?= htmlspecialchars($player['nick']) ?></strong>
+            <?php if (($player['id'] ?? '') === ($_SESSION['player_id'] ?? '')): ?><span class="you-badge">Tú</span><?php endif; ?>
             <span class="host-badge"><?= (int) ($player['score'] ?? 0) ?> pts</span>
           </li>
         <?php endforeach; ?>
       </ol>
-      <?php if (isHost()): ?>
-        <button id="reset-game" class="btn-enter" type="button">Volver al lobby</button>
-      <?php else: ?>
-        <p class="lobby-help">Esperando a que el anfitrión prepare otra partida...</p>
-      <?php endif; ?>
+      <button id="return-to-lobby" class="btn-enter" type="button" data-is-host="<?= $soyHost ? 'true' : 'false' ?>" data-lobby-ready="<?= $estaEnLobby ? 'true' : 'false' ?>"<?= !$soyHost && !$estaEnLobby ? ' disabled' : '' ?>>Volver al lobby</button>
+      <p id="leaderboard-waiting" class="lobby-help"<?= $soyHost || $estaEnLobby ? ' hidden' : '' ?>>Esperando a que el anfitrión prepare otra partida...</p>
+      <form action="api/leave_room.php" method="POST">
+        <button type="submit" class="btn-salir">Salir de la sala</button>
+      </form>
       <p id="leaderboard-message" class="lobby-message"></p>
     </section>
   </main>

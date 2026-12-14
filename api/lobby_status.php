@@ -12,5 +12,6 @@ if (!is_array($state)) {
 apiJson([
     'status' => $state['status'] ?? 'lobby',
     'round' => (int) ($state['round'] ?? 0),
+    'is_host' => ($current['player']['is_host'] ?? false) === true,
     'players' => apiPlayerList($state['players']),
 ]);

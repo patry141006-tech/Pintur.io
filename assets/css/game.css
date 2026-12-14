@@ -1,4 +1,10 @@
 .room-code { color: #2b1261; font-size: .82rem; font-weight: 800; }
+[hidden] { display: none !important; }
+.cancel-game {
+  border: 0; border-radius: 9px; background: #ef4444; color: #fff;
+  font-weight: 800; padding: .6rem .8rem; cursor: pointer;
+}
+.cancel-game:disabled { opacity: .6; cursor: wait; }
 .game-layout {
   display: grid; grid-template-columns: 210px minmax(320px, 1fr) 250px;
   gap: 1rem; width: 100%; max-width: 1400px; margin: 0 auto;
@@ -15,7 +21,13 @@
   display: grid; grid-template-columns: 36px 1fr auto; align-items: center;
   gap: .45rem; border: 1px solid #e5e7eb; border-radius: 10px; padding: .45rem;
 }
+.players-panel li.is-current-player { border-color: #7c3aed; background: #faf5ff; }
+.players-panel li.is-drawer { border-color: #ff731d; }
 .players-panel .avatar { width: 36px; height: 36px; display: grid; place-items: center; background: #f3f4f6; border-radius: 8px; }
+.player-name { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; min-width: 0; }
+.player-badge { border-radius: 999px; padding: .15rem .4rem; font-size: .62rem; font-weight: 800; font-style: normal; }
+.drawer-badge { background: #ffedd5; color: #c2410c; }
+.you-badge { background: #ede9fe; color: #6d28d9; }
 .players-panel .score { font-weight: 800; color: #7c3aed; }
 .play-area { padding: 1rem; min-width: 0; }
 .round-header { display: flex; justify-content: space-between; align-items: center; min-height: 58px; }

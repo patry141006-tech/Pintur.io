@@ -18,8 +18,8 @@ $nick   = trim($_POST['nick'] ?? '');
 $avatar = in_array($_POST['avatar'] ?? '', AVATARS, true) ? $_POST['avatar'] : '🎨';
 $code = 'MAIN';
 
-if (mb_strlen($nick) < 2 || mb_strlen($nick) > 15) {
-    fail('El nick debe tener entre 2 y 15 caracteres');
+if (mb_strlen($nick) < 2 || mb_strlen($nick) > 16) {
+    fail('El nick debe tener entre 2 y 16 caracteres');
 }
 
 $playerId = 'player_' . bin2hex(random_bytes(8));

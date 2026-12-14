@@ -21,6 +21,7 @@ $code = $_SESSION['room'] ?? '';
       <span class="nav-brand-text">Pintur<span class="accent">.io</span></span>
     </a>
     <span class="room-code">Partida</span>
+    <button id="cancel-game" class="cancel-game" type="button" hidden>Cancelar partida</button>
   </nav>
   <main class="game-layout">
     <aside class="players-panel">

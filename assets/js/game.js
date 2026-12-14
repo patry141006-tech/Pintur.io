@@ -7,6 +7,7 @@
   const guessInput = document.getElementById('guess-input');
   const options = document.getElementById('word-options');
   const message = document.getElementById('game-message');
+  const cancelGameButton = document.getElementById('cancel-game');
   const drawing = new window.PinturCanvas(canvas, false);
   let lastCanvas = [];
   let isDrawer = false;
@@ -27,11 +28,15 @@
     return data;
   }
 
-  function renderPlayers(players) {
+  function renderPlayers(players, drawerId) {
     document.getElementById('players').innerHTML = (players || []).map((player) => `
-      <li>
+      <li class="${player.id === window.PINTUR_PLAYER_ID ? 'is-current-player' : ''}${player.id === drawerId ? ' is-drawer' : ''}">
         <span class="avatar">${escapeHtml(player.avatar)}</span>
-        <span>${escapeHtml(player.nick)}</span>
+        <span class="player-name">
+          ${escapeHtml(player.nick)}
+          ${player.id === window.PINTUR_PLAYER_ID ? '<small class="player-badge you-badge">Tú</small>' : ''}
+          ${player.id === drawerId ? '<small class="player-badge drawer-badge">Dibujante</small>' : ''}
+        </span>
         <span class="score">${player.score}</span>
       </li>
     `).join('');
@@ -45,7 +50,9 @@
       if (data.status === 'finished') { window.location.href = 'leaderboard.php'; return; }
       if (data.status === 'lobby') { window.location.href = 'lobby.php'; return; }
 
-      renderPlayers(data.players);
+      renderPlayers(data.players, data.drawer_id);
+      const currentPlayer = (data.players || []).find((player) => player.id === window.PINTUR_PLAYER_ID);
+      cancelGameButton.hidden = !currentPlayer || !currentPlayer.is_host;
       isDrawer = data.drawer_id === window.PINTUR_PLAYER_ID;
       document.getElementById('round-label').textContent = `Ronda ${data.round || 0}`;
 
@@ -58,6 +65,7 @@
       }
 
       options.innerHTML = '';
+      options.hidden = !isDrawer || data.status !== 'choosing_word';
       if (isDrawer && data.status === 'choosing_word') {
         (data.word_options || []).forEach((word) => {
           const button = document.createElement('button');
@@ -96,6 +104,18 @@
   drawing.setStyle(colorInput.value, Number(widthInput.value));
   colorInput.addEventListener('change', () => drawing.setStyle(colorInput.value, Number(widthInput.value)));
   widthInput.addEventListener('change', () => drawing.setStyle(colorInput.value, Number(widthInput.value)));
+  cancelGameButton.addEventListener('click', async () => {
+    if (!window.confirm('¿Cancelar la partida y regresar a todos al lobby?')) return;
+
+    cancelGameButton.disabled = true;
+    try {
+      await post('api/reset_game.php');
+      window.location.href = 'lobby.php';
+    } catch (error) {
+      message.textContent = error.message;
+      cancelGameButton.disabled = false;
+    }
+  });
   document.getElementById('clear-canvas').addEventListener('click', async () => {
     try { await post('api/clear_canvas.php'); lastCanvas = []; drawing.clear(); }
     catch (error) { message.textContent = error.message; }

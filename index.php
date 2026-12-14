@@ -122,7 +122,7 @@ $error = $_GET['error'] ?? '';
                     <div class="error-alert"><?= htmlspecialchars($error) ?></div>
                 <?php endif; ?>
 
-                <form action="api/join_room.php" method="POST" class="nick-form">
+                <form action="api/join_room.php" method="POST" class="º-form" novalidate>
                     <input type="hidden" name="is_host" value="<?= $esAnfitrion ? '1' : '0' ?>">
 
                     <!-- Selector visual de icono/avatar -->
@@ -167,14 +167,14 @@ $error = $_GET['error'] ?? '';
                             id="nick" 
                             name="nick" 
                             placeholder="Escribe tu nick..." 
-                            minlength="2" 
                             maxlength="16" 
                             autocomplete="off" 
-                            required 
+                            aria-describedby="nick-error"
                             autofocus
                         >
                         <span id="char-counter" class="char-counter">0/16</span>
                     </div>
+                    <p id="nick-error" class="error-alert" role="alert" hidden></p>
 
                     <button type="submit" class="btn-enter">
                         <span>Entrar a la sala</span>
@@ -184,11 +184,6 @@ $error = $_GET['error'] ?? '';
                         </svg>
                     </button>
                 </form>
-
-                <div class="card-footer-badge">
-                    <span class="footer-dot"></span>
-                    <p class="card-footer-note">Sin registro. Solo entra y juega.</p>
-                </div>
             </section>
         </div>
     </main>
@@ -197,9 +192,26 @@ $error = $_GET['error'] ?? '';
         // Contador de caracteres en vivo
         const nickInput = document.getElementById('nick');
         const charCounter = document.getElementById('char-counter');
+        const nickError = document.getElementById('nick-error');
+        const nickForm = nickInput.closest('form');
 
         nickInput.addEventListener('input', () => {
             charCounter.textContent = `${nickInput.value.length}/16`;
+            nickError.hidden = true;
+            nickInput.removeAttribute('aria-invalid');
+        });
+
+        nickForm.addEventListener('submit', (event) => {
+            const nick = nickInput.value.trim();
+            if (nick.length < 2 || nick.length > 16) {
+                event.preventDefault();
+                nickError.textContent = nick.length === 0
+                    ? 'Escribe tu nick para entrar a la sala.'
+                    : 'El nick debe tener entre 2 y 16 caracteres.';
+                nickError.hidden = false;
+                nickInput.setAttribute('aria-invalid', 'true');
+                nickInput.focus();
+            }
         });
 
         // Actualizar vista previa del avatar seleccionado (arriba y dentro del input)
