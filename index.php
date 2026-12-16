@@ -228,29 +228,7 @@ $error = $_GET['error'] ?? '';
             });
         });
 
-        // Copos de nieve cayendo en el fondo
-        const snowContainer = document.getElementById('snow-container');
-        const totalFlakes = 32;
-
-        for (let i = 0; i < totalFlakes; i++) {
-            const flake = document.createElement('span');
-            flake.className = 'snowflake';
-            flake.textContent = i % 3 === 0 ? '❄' : '•';
-
-            const size = (Math.random() * 10 + 8).toFixed(1);
-            const left = (Math.random() * 100).toFixed(2);
-            const duration = (Math.random() * 7 + 6).toFixed(2);
-            const delay = (Math.random() * -12).toFixed(2);
-            const opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
-
-            flake.style.left = `${left}%`;
-            flake.style.fontSize = `${size}px`;
-            flake.style.animationDuration = `${duration}s`;
-            flake.style.animationDelay = `${delay}s`;
-            flake.style.opacity = opacity;
-
-            snowContainer.appendChild(flake);
-        }
     </script>
+    <script src="assets/js/snow.js"></script>
 </body>
 </html>

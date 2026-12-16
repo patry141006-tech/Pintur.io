@@ -16,12 +16,18 @@ $code = $_SESSION['room'] ?? '';
   <link rel="stylesheet" href="assets/css/game.css">
 </head>
 <body>
+  <div id="snow-container" class="snow-container" aria-hidden="true"></div>
   <nav class="top-navbar">
     <a href="index.php" class="nav-brand" aria-label="Pintur.io">
       <span class="nav-brand-text">Pintur<span class="accent">.io</span></span>
     </a>
     <span class="room-code">Partida</span>
     <button id="cancel-game" class="cancel-game" type="button" hidden>Cancelar partida</button>
+    <div class="nav-stockings" aria-hidden="true">
+      <span class="stocking-item swing-slow">🎄</span>
+      <span class="stocking-item swing-fast">🎁</span>
+      <span class="stocking-item swing-slow">🧦</span>
+    </div>
   </nav>
   <main class="game-layout">
     <aside class="players-panel">
@@ -42,6 +48,7 @@ $code = $_SESSION['room'] ?? '';
         <label>Color <input id="brush-color" type="color" value="#18181b"></label>
         <label>Grosor <input id="brush-width" type="range" min="2" max="20" value="5"></label>
         <button id="eraser-tool" type="button" aria-pressed="false">Goma</button>
+        <button id="undo-canvas" type="button" disabled>Deshacer</button>
         <button id="clear-canvas" type="button">Limpiar</button>
       </div>
     </section>
@@ -58,5 +65,6 @@ $code = $_SESSION['room'] ?? '';
   <script>window.PINTUR_PLAYER_ID = <?= json_encode($_SESSION['player_id'] ?? '') ?>;</script>
   <script src="assets/js/canvas.js"></script>
   <script src="assets/js/game.js"></script>
+  <script src="assets/js/snow.js"></script>
 </body>
 </html>

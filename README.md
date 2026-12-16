@@ -2,11 +2,13 @@
 Juego web multijugador de dibujo y adivinanzas. Los jugadores acceden mediante un código QR, dibujan palabras y compiten por conseguir la mayor puntuación.
 
 ## Características
+- Ambientación navideña con nieve en las páginas del juego.
 - Acceso mediante código QR.
 - Partidas multijugador de hasta 20 personas.
-- Lienzo con pincel, colores y goma de borrar.
+- Lienzo con pincel, colores, goma de borrar y opción para deshacer el último trazo.
 - Chat con las respuestas incorrectas de los jugadores; los aciertos no se muestran.
 - Rondas de 90 segundos.
+- Una ronda por cada jugador de la partida.
 - Sistema de puntuación y clasificación final.
 
 ## Puntuación

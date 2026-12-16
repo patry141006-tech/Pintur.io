@@ -36,7 +36,7 @@
       }
       playersList.appendChild(item);
     });
-    if (playerCount) playerCount.textContent = `${(players || []).length}/8`;
+    if (playerCount) playerCount.textContent = (players || []).length;
   }
 
   async function refreshLobby() {

@@ -32,6 +32,7 @@ $soyHost = !empty($jugadores[$_SESSION['player_id']]['is_host']);
     <link rel="stylesheet" href="assets/css/lobby.css?v=2">
 </head>
 <body>
+    <div id="snow-container" class="snow-container" aria-hidden="true"></div>
     <!-- Barra superior blanca -->
     <nav class="top-navbar">
         <a href="index.php" class="nav-brand">
@@ -41,6 +42,11 @@ $soyHost = !empty($jugadores[$_SESSION['player_id']]['is_host']);
             </svg>
             <span class="nav-brand-text">Pintur<span class="accent">.io</span></span>
         </a>
+        <div class="nav-stockings" aria-hidden="true">
+            <span class="stocking-item swing-slow">🎄</span>
+            <span class="stocking-item swing-fast">🎁</span>
+            <span class="stocking-item swing-slow">🧦</span>
+        </div>
     </nav>
     <main class="lobby">
       <section class="lobby-card">
@@ -49,7 +55,7 @@ $soyHost = !empty($jugadores[$_SESSION['player_id']]['is_host']);
           <h1>Preparando la partida</h1>
           <p>Hola, <strong><?php echo htmlspecialchars($_SESSION['nick']); ?></strong></p>
         </div>
-        <h2>Jugadores <span id="player-count"><?php echo count($jugadores); ?>/8</span></h2>
+        <h2>Jugadores <span id="player-count"><?php echo count($jugadores); ?></span></h2>
         <ul id="lobby-players" class="lista-jugadores">
           <?php foreach ($jugadores as $jugadorId => $j) { ?>
             <li<?= $jugadorId === $_SESSION['player_id'] ? ' class="is-current-player"' : '' ?>>
@@ -71,5 +77,6 @@ $soyHost = !empty($jugadores[$_SESSION['player_id']]['is_host']);
 </main>    
     <script>window.PINTUR_PLAYER_ID = <?= json_encode($_SESSION['player_id']) ?>;</script>
     <script src="assets/js/lobby.js"></script>
+    <script src="assets/js/snow.js"></script>
 </body>
 </html>

@@ -22,8 +22,14 @@ usort($players, function ($a, $b) {
   <link rel="stylesheet" href="assets/css/lobby.css">
 </head>
 <body>
+  <div id="snow-container" class="snow-container" aria-hidden="true"></div>
   <nav class="top-navbar">
     <a href="index.php" class="nav-brand"><span class="nav-brand-text">Pintur<span class="accent">.io</span></span></a>
+    <div class="nav-stockings" aria-hidden="true">
+      <span class="stocking-item swing-slow">🎄</span>
+      <span class="stocking-item swing-fast">🎁</span>
+      <span class="stocking-item swing-slow">🧦</span>
+    </div>
   </nav>
   <main class="lobby">
     <section class="lobby-card">
@@ -53,5 +59,6 @@ usort($players, function ($a, $b) {
     </section>
   </main>
   <script src="assets/js/leaderboard.js"></script>
+  <script src="assets/js/snow.js"></script>
 </body>
 </html>

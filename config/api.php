@@ -86,7 +86,10 @@ function apiPrepareRound(array &$state, int $round, array $words): bool {
     if (count($playerIds) < 2) {
         return false;
     }
-    if ($round > 5) {
+    if ($round === 1 || empty($state['total_rounds'])) {
+        $state['total_rounds'] = count($playerIds);
+    }
+    if ($round > (int) $state['total_rounds']) {
         $state['status'] = 'finished';
         $state['drawer_id'] = null;
         $state['word'] = null;

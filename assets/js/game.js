@@ -4,6 +4,7 @@
   const colorInput = document.getElementById('brush-color');
   const widthInput = document.getElementById('brush-width');
   const eraserButton = document.getElementById('eraser-tool');
+  const undoButton = document.getElementById('undo-canvas');
   const guessForm = document.getElementById('guess-form');
   const guessInput = document.getElementById('guess-input');
   const guessLog = document.getElementById('guess-log');
@@ -14,6 +15,7 @@
   let lastCanvas = [];
   let lastChatSnapshot = null;
   let eraserEnabled = false;
+  let pendingStrokeRequests = 0;
   let isDrawer = false;
 
   function escapeHtml(value) {
@@ -79,7 +81,7 @@
       const currentPlayer = (data.players || []).find((player) => player.id === window.PINTUR_PLAYER_ID);
       cancelGameButton.hidden = !currentPlayer || !currentPlayer.is_host;
       isDrawer = data.drawer_id === window.PINTUR_PLAYER_ID;
-      document.getElementById('round-label').textContent = `Ronda ${data.round || 0}`;
+      document.getElementById('round-label').textContent = `Ronda ${data.round || 0} de ${data.total_rounds || (data.players || []).length}`;
 
       if (data.status === 'choosing_word') {
         document.getElementById('game-status').textContent = isDrawer ? 'Elige una palabra' : 'El dibujante está eligiendo';
@@ -107,6 +109,7 @@
       const drawerActive = isDrawer && data.status === 'playing';
       drawing.setEnabled(drawerActive);
       drawerTools.hidden = !drawerActive;
+      undoButton.disabled = !drawerActive || pendingStrokeRequests > 0 || !(data.canvas || []).length;
       if (!drawerActive && eraserEnabled) setEraserEnabled(false);
       guessForm.hidden = drawerActive || data.status !== 'playing';
 
@@ -144,12 +147,32 @@
     }
   });
   document.getElementById('clear-canvas').addEventListener('click', async () => {
-    try { await post('api/clear_canvas.php'); lastCanvas = []; drawing.clear(); }
+    try {
+      await post('api/clear_canvas.php');
+      lastCanvas = [];
+      drawing.clear();
+      undoButton.disabled = true;
+    }
     catch (error) { message.textContent = error.message; }
   });
-  window.addEventListener('pintur:stroke', async (event) => {
-    try { await post('api/draw_stroke.php', { stroke: event.detail }); }
-    catch (error) { message.textContent = error.message; }
+  undoButton.addEventListener('click', async () => {
+    undoButton.disabled = true;
+    try {
+      const data = await post('api/undo_stroke.php');
+      lastCanvas = data.canvas || [];
+      drawing.redraw(lastCanvas);
+      undoButton.disabled = !lastCanvas.length;
+      message.textContent = 'Último trazo deshecho.';
+    } catch (error) {
+      message.textContent = error.message;
+    }
+  });
+  window.addEventListener('pintur:stroke', (event) => {
+    pendingStrokeRequests += 1;
+    undoButton.disabled = true;
+    post('api/draw_stroke.php', { stroke: event.detail })
+      .catch((error) => { message.textContent = error.message; })
+      .finally(() => { pendingStrokeRequests -= 1; });
   });
   guessForm.onsubmit = async (event) => {
     event.preventDefault();

@@ -44,6 +44,7 @@ $chatMessages = array_values(array_map(function (array $message): array {
 $payload = [
     'status' => $result['status'],
     'round' => (int) ($result['round'] ?? 0),
+    'total_rounds' => (int) ($result['total_rounds'] ?? count($result['players'])),
     'round_ends_at' => $result['round_ends_at'] ?? null,
     'drawer_id' => $result['drawer_id'] ?? null,
     'players' => apiPlayerList($result['players']),
