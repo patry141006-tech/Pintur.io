@@ -131,7 +131,9 @@
       if (!guess) return;
       const data = await post('api/guess_word.php', { guess });
       guessInput.value = '';
-      message.textContent = data.correct ? '¡Correcto! +100 puntos' : '';
+      message.textContent = data.correct
+        ? `¡Correcto! +${data.score_awarded} puntos${data.drawer_bonus_awarded ? ' El dibujante gana +50 puntos.' : ''}`
+        : '';
     } catch (error) {
       message.textContent = error.message;
     }

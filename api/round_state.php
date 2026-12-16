@@ -11,7 +11,7 @@ if ($words === false) {
 
 $result = updateRoom($current['code'], function (&$state) use ($words) {
     if (($state['status'] ?? '') === 'playing' &&
-        !empty($state['round_ends_at']) && time() >= (int) $state['round_ends_at']) {
+        !empty($state['round_ends_at']) && time() > (int) $state['round_ends_at']) {
         apiFinishRound($state);
     }
 

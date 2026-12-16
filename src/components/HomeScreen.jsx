@@ -115,7 +115,9 @@ export default function HomeScreen({ onJoinLobby }) {
               <ul>
                 <li>⏱️ Cada turno dura <strong>90 segundos</strong>.</li>
                 <li>🚫 <strong>Prohibido</strong> escribir letras, números o hablar.</li>
-                <li>⚡ Cuanto antes aciertes, más puntos ganas (hasta <strong>100 pts</strong>).</li>
+                <li>⚡ Acierta en 0–15 s: <strong>100 pts</strong>; 16–30 s: <strong>80 pts</strong>; 31–45 s: <strong>60 pts</strong>.</li>
+                <li>⏱️ Acierta en 46–60 s: <strong>40 pts</strong>; 61–75 s: <strong>25 pts</strong>; 76–90 s: <strong>10 pts</strong>.</li>
+                <li>❌ Si no aciertas, ganas <strong>0 puntos</strong>. Si adivinan la palabra, el dibujante gana <strong>50 pts</strong>.</li>
                 <li>🔄 Se jugarán <strong>2 vueltas completas</strong> por jugador.</li>
               </ul>
             </div>

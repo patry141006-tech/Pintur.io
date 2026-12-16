@@ -18,6 +18,10 @@ $result = updateRoom($current['code'], function (&$state) use ($current, $guess)
     if (($state['status'] ?? '') !== 'playing') {
         return 'No hay una ronda en curso';
     }
+    if (!empty($state['round_ends_at']) && time() > (int) $state['round_ends_at']) {
+        apiFinishRound($state);
+        return 'La ronda ha terminado';
+    }
     if (($state['drawer_id'] ?? null) === $current['player_id']) {
         return 'Quien dibuja no puede adivinar';
     }
@@ -33,19 +37,44 @@ $result = updateRoom($current['code'], function (&$state) use ($current, $guess)
         return ['correct' => false];
     }
 
+    $elapsedSeconds = max(0, time() - (int) ($state['round_started_at'] ?? time()));
+    if ($elapsedSeconds <= 15) {
+        $scoreAwarded = 100;
+    } elseif ($elapsedSeconds <= 30) {
+        $scoreAwarded = 80;
+    } elseif ($elapsedSeconds <= 45) {
+        $scoreAwarded = 60;
+    } elseif ($elapsedSeconds <= 60) {
+        $scoreAwarded = 40;
+    } elseif ($elapsedSeconds <= 75) {
+        $scoreAwarded = 25;
+    } elseif ($elapsedSeconds <= 90) {
+        $scoreAwarded = 10;
+    } else {
+        $scoreAwarded = 0;
+    }
+
+    $drawerBonusAwarded = count($state['guessed']) === 0;
     $state['guessed'][$current['player_id']] = true;
     $state['players'][$current['player_id']]['score'] =
-        (int) ($state['players'][$current['player_id']]['score'] ?? 0) + 100;
+        (int) ($state['players'][$current['player_id']]['score'] ?? 0) + $scoreAwarded;
 
-    $eligiblePlayers = count($state['players']) - 1;
-    if (count($state['guessed']) >= $eligiblePlayers) {
+    if ($drawerBonusAwarded) {
         $drawerId = $state['drawer_id'];
         $state['players'][$drawerId]['score'] =
             (int) ($state['players'][$drawerId]['score'] ?? 0) + 50;
+    }
+
+    $eligiblePlayers = count($state['players']) - 1;
+    if (count($state['guessed']) >= $eligiblePlayers) {
         apiFinishRound($state);
     }
 
-    return ['correct' => true, 'score_awarded' => 100];
+    return [
+        'correct' => true,
+        'score_awarded' => $scoreAwarded,
+        'drawer_bonus_awarded' => $drawerBonusAwarded,
+    ];
 });
 
 if (is_string($result)) {

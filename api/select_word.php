@@ -23,7 +23,7 @@ $result = updateRoom($current['code'], function (&$state) use ($current, $word) 
     $state['word_options'] = [];
     $state['status'] = 'playing';
     $state['round_started_at'] = time();
-    $state['round_ends_at'] = time() + 80;
+    $state['round_ends_at'] = $state['round_started_at'] + 90;
     $state['round_complete_at'] = null;
     return true;
 });

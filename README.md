@@ -9,6 +9,16 @@ Juego web multijugador de dibujo y adivinanzas. Los jugadores acceden mediante u
 - Rondas de 90 segundos.
 - Sistema de puntuación y clasificación final.
 
+## Puntuación
+- Acierto entre 0 y 15 segundos: 100 puntos.
+- Acierto entre 16 y 30 segundos: 80 puntos.
+- Acierto entre 31 y 45 segundos: 60 puntos.
+- Acierto entre 46 y 60 segundos: 40 puntos.
+- Acierto entre 61 y 75 segundos: 25 puntos.
+- Acierto entre 76 y 90 segundos: 10 puntos.
+- Si no se acierta, se obtienen 0 puntos.
+- Cuando se adivina la palabra, el dibujante gana 50 puntos.
+
 ##  Tecnologías
 - PHP
 - HTML5
