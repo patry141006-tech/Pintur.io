@@ -41,12 +41,13 @@ $code = $_SESSION['room'] ?? '';
       <div id="drawer-tools" class="drawer-tools" hidden>
         <label>Color <input id="brush-color" type="color" value="#18181b"></label>
         <label>Grosor <input id="brush-width" type="range" min="2" max="20" value="5"></label>
+        <button id="eraser-tool" type="button" aria-pressed="false">Goma</button>
         <button id="clear-canvas" type="button">Limpiar</button>
       </div>
     </section>
     <aside class="guess-panel">
-      <h2>Respuestas</h2>
-      <ul id="guess-log"></ul>
+      <h2>Chat de respuestas</h2>
+      <ul id="guess-log" aria-label="Respuestas incorrectas" aria-live="polite"></ul>
       <form id="guess-form" hidden>
         <input id="guess-input" name="guess" maxlength="80" autocomplete="off" placeholder="Escribe tu respuesta">
         <button type="submit">Enviar</button>

@@ -8,11 +8,22 @@
       this.points = [];
       this.color = '#18181b';
       this.width = 5;
+      this.eraserEnabled = false;
       this.bind();
     }
 
     setEnabled(enabled) { this.enabled = enabled; }
     setStyle(color, width) { this.color = color; this.width = width; }
+    setEraserEnabled(enabled) { this.eraserEnabled = enabled; }
+
+    currentStroke(points) {
+      return {
+        color: this.color,
+        width: this.width,
+        erase: this.eraserEnabled,
+        points
+      };
+    }
 
     point(event) {
       const rect = this.canvas.getBoundingClientRect();
@@ -34,14 +45,14 @@
         const next = this.point(event);
         const previous = this.points[this.points.length - 1];
         this.points.push(next);
-        this.drawStroke({ color: this.color, width: this.width, points: [previous, next] });
+        this.drawStroke(this.currentStroke([previous, next]));
       });
       this.canvas.addEventListener('pointerup', () => {
         if (!this.drawing) return;
         this.drawing = false;
         if (this.points.length) {
           window.dispatchEvent(new CustomEvent('pintur:stroke', {
-            detail: { color: this.color, width: this.width, points: this.points }
+            detail: this.currentStroke(this.points)
           }));
         }
       });
@@ -55,6 +66,7 @@
       if (!points.length) return;
       const ctx = this.ctx;
       ctx.save();
+      ctx.globalCompositeOperation = stroke.erase ? 'destination-out' : 'source-over';
       ctx.strokeStyle = stroke.color || '#18181b';
       ctx.lineWidth = Number(stroke.width || 5) * (this.canvas.width / 900);
       ctx.lineCap = 'round';

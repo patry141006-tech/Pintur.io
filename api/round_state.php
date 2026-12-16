@@ -30,6 +30,17 @@ if (!is_array($result)) {
 }
 
 $isDrawer = ($result['drawer_id'] ?? null) === $current['player_id'];
+$chatMessages = $result['chat_messages'] ?? [];
+if (!is_array($chatMessages)) {
+    $chatMessages = [];
+}
+$chatMessages = array_values(array_map(function (array $message): array {
+    return [
+        'nick' => (string) ($message['nick'] ?? ''),
+        'text' => (string) ($message['text'] ?? ''),
+        'created_at' => (int) ($message['created_at'] ?? 0),
+    ];
+}, array_filter($chatMessages, 'is_array')));
 $payload = [
     'status' => $result['status'],
     'round' => (int) ($result['round'] ?? 0),
@@ -38,6 +49,7 @@ $payload = [
     'players' => apiPlayerList($result['players']),
     'guessed' => array_keys($result['guessed'] ?? []),
     'canvas' => $result['canvas'] ?? [],
+    'chat_messages' => $chatMessages,
 ];
 
 if ($isDrawer) {

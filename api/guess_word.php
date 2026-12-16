@@ -34,6 +34,17 @@ $result = updateRoom($current['code'], function (&$state) use ($current, $guess)
         return mb_strtolower($word, 'UTF-8');
     };
     if ($normalize($guess) !== $normalize((string) ($state['word'] ?? ''))) {
+        if (!isset($state['chat_messages']) || !is_array($state['chat_messages'])) {
+            $state['chat_messages'] = [];
+        }
+        $state['chat_messages'][] = [
+            'nick' => (string) ($current['player']['nick'] ?? ''),
+            'text' => $guess,
+            'created_at' => time(),
+        ];
+        if (count($state['chat_messages']) > 200) {
+            $state['chat_messages'] = array_slice($state['chat_messages'], -200);
+        }
         return ['correct' => false];
     }
 

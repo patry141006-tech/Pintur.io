@@ -3,13 +3,17 @@
   const drawerTools = document.getElementById('drawer-tools');
   const colorInput = document.getElementById('brush-color');
   const widthInput = document.getElementById('brush-width');
+  const eraserButton = document.getElementById('eraser-tool');
   const guessForm = document.getElementById('guess-form');
   const guessInput = document.getElementById('guess-input');
+  const guessLog = document.getElementById('guess-log');
   const options = document.getElementById('word-options');
   const message = document.getElementById('game-message');
   const cancelGameButton = document.getElementById('cancel-game');
   const drawing = new window.PinturCanvas(canvas, false);
   let lastCanvas = [];
+  let lastChatSnapshot = null;
+  let eraserEnabled = false;
   let isDrawer = false;
 
   function escapeHtml(value) {
@@ -42,6 +46,26 @@
     `).join('');
   }
 
+  function renderChat(messages) {
+    const snapshot = JSON.stringify(messages || []);
+    if (snapshot === lastChatSnapshot) return;
+    lastChatSnapshot = snapshot;
+    guessLog.textContent = '';
+    (messages || []).forEach((chatMessage) => {
+      const item = document.createElement('li');
+      item.textContent = `${chatMessage.nick}: ${chatMessage.text}`;
+      guessLog.appendChild(item);
+    });
+    guessLog.scrollTop = guessLog.scrollHeight;
+  }
+
+  function setEraserEnabled(enabled) {
+    eraserEnabled = enabled;
+    drawing.setEraserEnabled(enabled);
+    eraserButton.setAttribute('aria-pressed', String(enabled));
+    eraserButton.textContent = enabled ? 'Goma activada' : 'Goma';
+  }
+
   async function refresh() {
     try {
       const response = await fetch('api/round_state.php', { cache: 'no-store' });
@@ -51,6 +75,7 @@
       if (data.status === 'lobby') { window.location.href = 'lobby.php'; return; }
 
       renderPlayers(data.players, data.drawer_id);
+      renderChat(data.chat_messages);
       const currentPlayer = (data.players || []).find((player) => player.id === window.PINTUR_PLAYER_ID);
       cancelGameButton.hidden = !currentPlayer || !currentPlayer.is_host;
       isDrawer = data.drawer_id === window.PINTUR_PLAYER_ID;
@@ -82,6 +107,7 @@
       const drawerActive = isDrawer && data.status === 'playing';
       drawing.setEnabled(drawerActive);
       drawerTools.hidden = !drawerActive;
+      if (!drawerActive && eraserEnabled) setEraserEnabled(false);
       guessForm.hidden = drawerActive || data.status !== 'playing';
 
       if (JSON.stringify(lastCanvas) !== JSON.stringify(data.canvas || [])) {
@@ -104,6 +130,7 @@
   drawing.setStyle(colorInput.value, Number(widthInput.value));
   colorInput.addEventListener('change', () => drawing.setStyle(colorInput.value, Number(widthInput.value)));
   widthInput.addEventListener('change', () => drawing.setStyle(colorInput.value, Number(widthInput.value)));
+  eraserButton.addEventListener('click', () => setEraserEnabled(!eraserEnabled));
   cancelGameButton.addEventListener('click', async () => {
     if (!window.confirm('¿Cancelar la partida y regresar a todos al lobby?')) return;
 

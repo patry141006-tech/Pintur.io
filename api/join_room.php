@@ -27,7 +27,7 @@ $playerId = 'player_' . bin2hex(random_bytes(8));
 $isHost = false;
 $ok = updateRoom($code, function (&$state) use ($playerId, $nick, $avatar, &$isHost) {
     if ($state['status'] !== 'lobby') return 'La partida ya ha empezado';
-    if (count($state['players']) >= 8) return 'Sala llena';
+    if (count($state['players']) >= 20) return 'La sala admite un máximo de 20 jugadores';
 
     foreach ($state['players'] as $p) {
         if (mb_strtolower($p['nick']) === mb_strtolower($nick)) return 'Ese nick ya está en uso';

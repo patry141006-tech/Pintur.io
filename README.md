@@ -3,9 +3,9 @@ Juego web multijugador de dibujo y adivinanzas. Los jugadores acceden mediante u
 
 ## Características
 - Acceso mediante código QR.
-- Partidas multijugador.
-- Lienzo con pincel, colores y borrador.
-- Chat para adivinar palabras.
+- Partidas multijugador de hasta 20 personas.
+- Lienzo con pincel, colores y goma de borrar.
+- Chat con las respuestas incorrectas de los jugadores; los aciertos no se muestran.
 - Rondas de 90 segundos.
 - Sistema de puntuación y clasificación final.
 

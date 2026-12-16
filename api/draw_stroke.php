@@ -13,8 +13,12 @@ if (!is_array($stroke)) {
 $color = $stroke['color'] ?? '';
 $width = $stroke['width'] ?? null;
 $points = $stroke['points'] ?? null;
+$erase = $stroke['erase'] ?? false;
 if (!is_string($color) || !preg_match('/^#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/', $color)) {
     apiFail('El color no es válido');
+}
+if (!is_bool($erase)) {
+    apiFail('La herramienta de borrado no es válida');
 }
 if (!is_numeric($width) || (float) $width < 1 || (float) $width > 50) {
     apiFail('El grosor debe estar entre 1 y 50');
@@ -38,6 +42,7 @@ foreach ($points as $point) {
 $newStroke = [
     'color' => $color,
     'width' => (float) $width,
+    'erase' => $erase,
     'points' => $validatedPoints,
 ];
 $result = updateRoom($current['code'], function (&$state) use ($current, $newStroke) {
